@@ -1,16 +1,45 @@
-# This is a sample Python script.
+"""
+Entry point for PSO Hyperspectral Image Classification experiments.
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+Usage:
+    python main.py --method baseline
+    python main.py --method ils
+    python main.py --method hh
+    python main.py --method enhanced
+"""
+
+import argparse
 
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+def main():
+    parser = argparse.ArgumentParser(
+        description="Run PSO-based hyperspectral image classification experiments"
+    )
+    parser.add_argument(
+        "--method",
+        choices=["baseline", "ils", "hh", "enhanced"],
+        default="enhanced",
+        help=(
+            "Method to run: "
+            "'baseline' = PSO with fuzzy entropy, "
+            "'ils' = PSO + Iterated Local Search, "
+            "'hh' = PSO + Hyper-Heuristic (Kapur entropy), "
+            "'enhanced' = Enhanced PSO + Hyper-Heuristic + Feature Extraction"
+        ),
+    )
+    args = parser.parse_args()
+
+    if args.method == "baseline":
+        from src.pso_baseline import main as run
+    elif args.method == "ils":
+        from src.pso_iterated_local_search import main as run
+    elif args.method == "hh":
+        from src.pso_hyperheuristic import main as run
+    elif args.method == "enhanced":
+        from src.pso_hyperheuristic_enhanced_fe import main_enhanced as run
+
+    run()
 
 
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+if __name__ == "__main__":
+    main()
